@@ -15,7 +15,7 @@ French, German, Portuguese or Russian quest descriptions. The addon options expl
 distinction. A missing translated entry falls back to English with its actual
 language retained in the model metadata.
 
-Automatic summary language selection keeps the established Spanish/English defaults: esMX/esES use Latin American Spanish and other clients use English. French, German, Brazilian Portuguese and Russian beta banks require an explicit per-character manual choice while editorial review is incomplete. Locale resolution also recognizes ptPT as the Brazilian Portuguese bank when explicitly requested.
+Automatic summary language selection keeps the established Spanish/English defaults: esMX/esES use Latin American Spanish and other clients use English. French, German, Brazilian Portuguese, Russian and Korean beta banks require an explicit per-character manual choice while editorial review is incomplete. Locale resolution also recognizes ptPT as the Brazilian Portuguese bank when explicitly requested.
 
 ## Polish community contribution
 
@@ -37,13 +37,64 @@ articles by AI authors after raw automatic-translation experiments failed
 semantic review. English proper names and article titles are retained. They
 are not official localized client descriptions or native-human-certified prose.
 
+## Korean localization (beta)
+
+The Korean bank covers all 5,259 quest summaries. It was drafted offline from
+QuestLore's English summaries at `25e3f69e1304851e538de2f755f2f2aac3e56d2e`
+with HY-MT1.5-1.8B, not from original Korean quest descriptions. Following the
+French, German, Brazilian Portuguese and Russian banks, it retains English
+proper names in the summary (including the named power `Light`) and translates
+ordinary terms such as “murloc” (`멀록`). Where the game supplies a quest title,
+the title still follows the game client.
+
+All 5,259 entries were checked for exact quest IDs, valid UTF-8, Hangul, and
+unexpected characters or placeholder markers; 4,801 entries also had protected
+name spans checked. AI-assisted bilingual editing covered 785 entries, including
+at least five from each of 106 batches. Identical-source variants and a repeated
+crafting order template reused verified wording with each item's name checked.
+A separate branch review led to corrections in 14 summaries. No fluent human
+reviewer has signed off on the corpus; the checks do not verify the meaning or
+readability of every summary.
+
+On `koKR`, automatic interface selection uses Korean; automatic story selection
+still uses English. To read Korean summaries, choose **한국어 (베타)** under **Story
+language**. Choose **한국어** under **Interface language** to use Korean menus
+with another game locale. The settings are saved separately per character.
+
+Korean story language also includes all 90 race/class introductions and 2,163
+encyclopedia articles based on QuestLore's English text. All introductions had
+AI-assisted editing against the source. The articles were drafted offline with
+HY-MT1.5-1.8B, then checked for coverage, script, paragraph breaks and protected
+name spans from the English alias matcher. AI-assisted bilingual spot checks
+covered 99 articles, including rejected drafts; this was not a fluent-human review.
+Retained English names remain clickable when followed by Korean particles or
+wrapped in `「」`. The encyclopedia follows the story language, not the interface
+language.
+
+Korean interface language includes the installed release notes and the five-release
+archive. Historical notes describe their respective releases. The original quest
+reader still shows game-client text.
+
+A later AI-assisted review compared 743 quest summaries, 266 articles, all 90
+introductions, and all six release notes with the English source. It checked
+flagged terms, sampled unflagged entries, and reviewed related entries when a
+sample exposed an error. It corrected 528 summaries, 215 articles, and one
+release note. This was a targeted review, not a full review of every translation
+or a fluent-human sign-off.
+
+Layout was tested with the Lua UI harness, not in the Forever client. Hangul
+rendering on Korean and non-Korean clients is unverified; QuestLore uses the
+client's fonts and bundles none. Korean speakers can help improve the beta by
+reporting awkward phrasing or missing glyphs with the quest ID and game locale.
+
 ## Encyclopedia languages
 
 All 2,163 encyclopedia entities have articles in English, Latin American Spanish,
-French, German, Brazilian Portuguese, Polish and Russian. An article opens in the language of the
-narrative link, independently of the interface language. Related article links
-retain that language. French, German, Brazilian Portuguese and Russian are provisional translations
-of the English articles; their titles, aliases and proper names remain English.
+French, German, Brazilian Portuguese, Polish, Russian and Korean. An article
+opens in the language of the narrative link, independently of the interface
+language. Related article links retain that language. French, German, Brazilian
+Portuguese, Russian and Korean are provisional translations of the English
+articles; their titles, aliases and proper names remain English.
 They are not official localized game descriptions. Their links reuse the same
 reviewed English identity scopes and do not grant ambiguous names wider access.
 
@@ -55,9 +106,9 @@ not establish complete semantic accuracy or native-language review.
 ## Interface language
 
 The interface is available in English, Latin American Spanish, French, German,
-Brazilian Portuguese, Polish and Russian. **Interface language** has its own per-character
-selector, separate from **Story language**. Its automatic mode recognizes
-enUS/enGB, esMX/esES, frFR, deDE, ptBR/ptPT, plPL and ruRU; other game locales use English.
+Brazilian Portuguese, Polish, Russian and Korean. **Interface language** has its own
+per-character selector, separate from **Story language**. Its automatic mode recognizes
+enUS/enGB, esMX/esES, frFR, deDE, ptBR/ptPT, plPL, ruRU and koKR; other game locales use English.
 The narrative automatic policy described above is unchanged.
 
 Switching the interface updates the settings, history category, tracker heading,
